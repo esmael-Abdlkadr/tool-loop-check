@@ -1,0 +1,30 @@
+{
+  "name": "tool-loop-check",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "dependencies": {
+    "aiconnect-0.1.23": "npm:@tensorpass/aiconnect@0.1.23",
+    "aiconnect-0.1.24": "npm:@tensorpass/aiconnect@0.1.24",
+    "aiconnect-0.1.25": "npm:@tensorpass/aiconnect@0.1.25",
+    "aiconnect-0.1.26": "npm:@tensorpass/aiconnect@0.1.26",
+    "aiconnect-0.1.27": "npm:@tensorpass/aiconnect@0.1.27",
+    "fast-check": "^4.0.0"
+  },
+  "scripts": {
+    "setup": "node src/setup.ts",
+    "check": "node src/run.ts",
+    "broken": "node src/broken.ts",
+    "report": "node src/report.ts",
+    "types": "tsc",
+    "all": "npm run setup && npm run types && npm run check && npm run broken && npm run report"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.9.0"
+  },
+  "description": "Random tests for the tool loop of AI Connect, TensorPass's open source SDK"
+}

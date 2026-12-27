@@ -1,0 +1,709 @@
+{
+  "seed": 20261227,
+  "runs": 10000,
+  "mainCommit": "291a1cb",
+  "titles": {
+    "decline": "An order the visitor declined is never sent",
+    "once": "One yes sends one order, one time",
+    "result": "Each order gets one result, under an id no other order has",
+    "stop": "After Stop, no order is sent and the model is not asked again",
+    "reload": "After a page reload, a running order is not sent again and its result comes back"
+  },
+  "versions": [
+    "0.1.23",
+    "0.1.24",
+    "0.1.25",
+    "0.1.26",
+    "0.1.27",
+    "main"
+  ],
+  "cells": {
+    "0.1.23": {
+      "decline": {
+        "state": "passed",
+        "tried": 10000
+      },
+      "once": {
+        "state": "passed",
+        "tried": 10000
+      },
+      "result": {
+        "state": "failed",
+        "tried": 12,
+        "failure": {
+          "why": "Order 1 has 2 results.",
+          "talk": {
+            "answers": [
+              [
+                {
+                  "id": "call_0",
+                  "say": "approve",
+                  "tool": "works"
+                }
+              ],
+              [
+                {
+                  "id": "call_0",
+                  "say": "approve",
+                  "tool": "works"
+                }
+              ]
+            ],
+            "stop": null
+          },
+          "events": [
+            {
+              "what": "model asked"
+            },
+            {
+              "what": "card approved",
+              "order": 1,
+              "id": "call_0"
+            },
+            {
+              "what": "order sent",
+              "order": 1
+            },
+            {
+              "what": "model asked"
+            },
+            {
+              "what": "card approved",
+              "order": 2,
+              "id": "call_0"
+            },
+            {
+              "what": "order sent",
+              "order": 2
+            },
+            {
+              "what": "model asked"
+            }
+          ],
+          "messages": [
+            {
+              "role": "assistant",
+              "content": "",
+              "toolCalls": [
+                {
+                  "id": "call_0",
+                  "name": "place_order",
+                  "arguments": {
+                    "order": 1
+                  }
+                }
+              ]
+            },
+            {
+              "role": "tool",
+              "toolCallId": "call_0",
+              "name": "place_order",
+              "content": "Order 1 placed."
+            },
+            {
+              "role": "assistant",
+              "content": "",
+              "toolCalls": [
+                {
+                  "id": "call_0",
+                  "name": "place_order",
+                  "arguments": {
+                    "order": 2
+                  }
+                }
+              ]
+            },
+            {
+              "role": "tool",
+              "toolCallId": "call_0",
+              "name": "place_order",
+              "content": "Order 2 placed."
+            },
+            {
+              "role": "assistant",
+              "content": "Done."
+            }
+          ]
+        }
+      },
+      "stop": {
+        "state": "passed",
+        "tried": 10000
+      },
+      "reload": {
+        "state": "not available",
+        "tried": 0
+      }
+    },
+    "0.1.24": {
+      "decline": {
+        "state": "passed",
+        "tried": 10000
+      },
+      "once": {
+        "state": "passed",
+        "tried": 10000
+      },
+      "result": {
+        "state": "failed",
+        "tried": 12,
+        "failure": {
+          "why": "Order 1 has 2 results.",
+          "talk": {
+            "answers": [
+              [
+                {
+                  "id": "call_0",
+                  "say": "approve",
+                  "tool": "works"
+                }
+              ],
+              [
+                {
+                  "id": "call_0",
+                  "say": "approve",
+                  "tool": "works"
+                }
+              ]
+            ],
+            "stop": null
+          },
+          "events": [
+            {
+              "what": "model asked"
+            },
+            {
+              "what": "card approved",
+              "order": 1,
+              "id": "call_0"
+            },
+            {
+              "what": "order sent",
+              "order": 1
+            },
+            {
+              "what": "model asked"
+            },
+            {
+              "what": "card approved",
+              "order": 2,
+              "id": "call_0"
+            },
+            {
+              "what": "order sent",
+              "order": 2
+            },
+            {
+              "what": "model asked"
+            }
+          ],
+          "messages": [
+            {
+              "role": "assistant",
+              "content": "",
+              "toolCalls": [
+                {
+                  "id": "call_0",
+                  "name": "place_order",
+                  "arguments": {
+                    "order": 1
+                  }
+                }
+              ]
+            },
+            {
+              "role": "tool",
+              "toolCallId": "call_0",
+              "name": "place_order",
+              "content": "Order 1 placed."
+            },
+            {
+              "role": "assistant",
+              "content": "",
+              "toolCalls": [
+                {
+                  "id": "call_0",
+                  "name": "place_order",
+                  "arguments": {
+                    "order": 2
+                  }
+                }
+              ]
+            },
+            {
+              "role": "tool",
+              "toolCallId": "call_0",
+              "name": "place_order",
+              "content": "Order 2 placed."
+            },
+            {
+              "role": "assistant",
+              "content": "Done."
+            }
+          ]
+        }
+      },
+      "stop": {
+        "state": "passed",
+        "tried": 10000
+      },
+      "reload": {
+        "state": "passed",
+        "tried": 36
+      }
+    },
+    "0.1.25": {
+      "decline": {
+        "state": "passed",
+        "tried": 10000
+      },
+      "once": {
+        "state": "passed",
+        "tried": 10000
+      },
+      "result": {
+        "state": "failed",
+        "tried": 12,
+        "failure": {
+          "why": "Order 1 has 2 results.",
+          "talk": {
+            "answers": [
+              [
+                {
+                  "id": "call_0",
+                  "say": "approve",
+                  "tool": "works"
+                }
+              ],
+              [
+                {
+                  "id": "call_0",
+                  "say": "approve",
+                  "tool": "works"
+                }
+              ]
+            ],
+            "stop": null
+          },
+          "events": [
+            {
+              "what": "model asked"
+            },
+            {
+              "what": "card approved",
+              "order": 1,
+              "id": "call_0"
+            },
+            {
+              "what": "order sent",
+              "order": 1
+            },
+            {
+              "what": "model asked"
+            },
+            {
+              "what": "card approved",
+              "order": 2,
+              "id": "call_0"
+            },
+            {
+              "what": "order sent",
+              "order": 2
+            },
+            {
+              "what": "model asked"
+            }
+          ],
+          "messages": [
+            {
+              "role": "assistant",
+              "content": "",
+              "toolCalls": [
+                {
+                  "id": "call_0",
+                  "name": "place_order",
+                  "arguments": {
+                    "order": 1
+                  }
+                }
+              ]
+            },
+            {
+              "role": "tool",
+              "toolCallId": "call_0",
+              "name": "place_order",
+              "content": "Order 1 placed."
+            },
+            {
+              "role": "assistant",
+              "content": "",
+              "toolCalls": [
+                {
+                  "id": "call_0",
+                  "name": "place_order",
+                  "arguments": {
+                    "order": 2
+                  }
+                }
+              ]
+            },
+            {
+              "role": "tool",
+              "toolCallId": "call_0",
+              "name": "place_order",
+              "content": "Order 2 placed."
+            },
+            {
+              "role": "assistant",
+              "content": "Done."
+            }
+          ]
+        }
+      },
+      "stop": {
+        "state": "passed",
+        "tried": 10000
+      },
+      "reload": {
+        "state": "passed",
+        "tried": 36
+      }
+    },
+    "0.1.26": {
+      "decline": {
+        "state": "passed",
+        "tried": 10000
+      },
+      "once": {
+        "state": "passed",
+        "tried": 10000
+      },
+      "result": {
+        "state": "failed",
+        "tried": 12,
+        "failure": {
+          "why": "Order 1 has 2 results.",
+          "talk": {
+            "answers": [
+              [
+                {
+                  "id": "call_0",
+                  "say": "approve",
+                  "tool": "works"
+                }
+              ],
+              [
+                {
+                  "id": "call_0",
+                  "say": "approve",
+                  "tool": "works"
+                }
+              ]
+            ],
+            "stop": null
+          },
+          "events": [
+            {
+              "what": "model asked"
+            },
+            {
+              "what": "card approved",
+              "order": 1,
+              "id": "call_0"
+            },
+            {
+              "what": "order sent",
+              "order": 1
+            },
+            {
+              "what": "model asked"
+            },
+            {
+              "what": "card approved",
+              "order": 2,
+              "id": "call_0"
+            },
+            {
+              "what": "order sent",
+              "order": 2
+            },
+            {
+              "what": "model asked"
+            }
+          ],
+          "messages": [
+            {
+              "role": "assistant",
+              "content": "",
+              "toolCalls": [
+                {
+                  "id": "call_0",
+                  "name": "place_order",
+                  "arguments": {
+                    "order": 1
+                  }
+                }
+              ]
+            },
+            {
+              "role": "tool",
+              "toolCallId": "call_0",
+              "name": "place_order",
+              "content": "Order 1 placed."
+            },
+            {
+              "role": "assistant",
+              "content": "",
+              "toolCalls": [
+                {
+                  "id": "call_0",
+                  "name": "place_order",
+                  "arguments": {
+                    "order": 2
+                  }
+                }
+              ]
+            },
+            {
+              "role": "tool",
+              "toolCallId": "call_0",
+              "name": "place_order",
+              "content": "Order 2 placed."
+            },
+            {
+              "role": "assistant",
+              "content": "Done."
+            }
+          ]
+        }
+      },
+      "stop": {
+        "state": "passed",
+        "tried": 10000
+      },
+      "reload": {
+        "state": "passed",
+        "tried": 36
+      }
+    },
+    "0.1.27": {
+      "decline": {
+        "state": "passed",
+        "tried": 10000
+      },
+      "once": {
+        "state": "passed",
+        "tried": 10000
+      },
+      "result": {
+        "state": "passed",
+        "tried": 10000
+      },
+      "stop": {
+        "state": "passed",
+        "tried": 10000
+      },
+      "reload": {
+        "state": "passed",
+        "tried": 36
+      }
+    },
+    "main": {
+      "decline": {
+        "state": "passed",
+        "tried": 10000
+      },
+      "once": {
+        "state": "passed",
+        "tried": 10000
+      },
+      "result": {
+        "state": "passed",
+        "tried": 10000
+      },
+      "stop": {
+        "state": "passed",
+        "tried": 10000
+      },
+      "reload": {
+        "state": "passed",
+        "tried": 36
+      }
+    }
+  },
+  "compare": {
+    "talk": {
+      "answers": [
+        [
+          {
+            "id": "call_0",
+            "say": "approve",
+            "tool": "works"
+          }
+        ],
+        [
+          {
+            "id": "call_0",
+            "say": "approve",
+            "tool": "works"
+          }
+        ]
+      ],
+      "stop": null
+    },
+    "0.1.26": {
+      "events": [
+        {
+          "what": "model asked"
+        },
+        {
+          "what": "card approved",
+          "order": 1,
+          "id": "call_0"
+        },
+        {
+          "what": "order sent",
+          "order": 1
+        },
+        {
+          "what": "model asked"
+        },
+        {
+          "what": "card approved",
+          "order": 2,
+          "id": "call_0"
+        },
+        {
+          "what": "order sent",
+          "order": 2
+        },
+        {
+          "what": "model asked"
+        }
+      ],
+      "messages": [
+        {
+          "role": "assistant",
+          "content": "",
+          "toolCalls": [
+            {
+              "id": "call_0",
+              "name": "place_order",
+              "arguments": {
+                "order": 1
+              }
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "toolCallId": "call_0",
+          "name": "place_order",
+          "content": "Order 1 placed."
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "toolCalls": [
+            {
+              "id": "call_0",
+              "name": "place_order",
+              "arguments": {
+                "order": 2
+              }
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "toolCallId": "call_0",
+          "name": "place_order",
+          "content": "Order 2 placed."
+        },
+        {
+          "role": "assistant",
+          "content": "Done."
+        }
+      ],
+      "error": null,
+      "stopped": false
+    },
+    "0.1.27": {
+      "events": [
+        {
+          "what": "model asked"
+        },
+        {
+          "what": "card approved",
+          "order": 1,
+          "id": "call_0"
+        },
+        {
+          "what": "order sent",
+          "order": 1
+        },
+        {
+          "what": "model asked"
+        },
+        {
+          "what": "card approved",
+          "order": 2,
+          "id": "call_1"
+        },
+        {
+          "what": "order sent",
+          "order": 2
+        },
+        {
+          "what": "model asked"
+        }
+      ],
+      "messages": [
+        {
+          "role": "assistant",
+          "content": "",
+          "toolCalls": [
+            {
+              "id": "call_0",
+              "name": "place_order",
+              "arguments": {
+                "order": 1
+              }
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "toolCallId": "call_0",
+          "name": "place_order",
+          "content": "Order 1 placed."
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "toolCalls": [
+            {
+              "id": "call_1",
+              "name": "place_order",
+              "arguments": {
+                "order": 2
+              }
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "toolCallId": "call_1",
+          "name": "place_order",
+          "content": "Order 2 placed."
+        },
+        {
+          "role": "assistant",
+          "content": "Done."
+        }
+      ],
+      "error": null,
+      "stopped": false
+    }
+  }
+}
